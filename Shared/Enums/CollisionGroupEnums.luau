@@ -1,0 +1,6 @@
+
+
+
+return {
+    CHAR = 'Char',
+}
