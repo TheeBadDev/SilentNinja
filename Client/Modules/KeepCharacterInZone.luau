@@ -2,7 +2,7 @@ const ReplicatedStorage = game:GetService("ReplicatedStorage")
 const RunService = game:GetService("RunService")
 
 
-const HasAliveHumanoid = require(ReplicatedStorage.Shared.Modules.Character.HasAliveHumanoid)
+const CharacterUtil = require(ReplicatedStorage.Shared.Modules.Character.CharacterUtil)
 
 
 const ROOT_PART_NAME = "HumanoidRootPart"
@@ -11,7 +11,7 @@ const HALF = 0.5
 
 local function KeepCharacterInZone(character: Model, zone: BasePart): RBXScriptConnection
 	return RunService.PostSimulation:Connect(function()
-		if not HasAliveHumanoid.Fire(character) then return end
+		if not CharacterUtil.Character(character) then return end
 
 		const rootPart = character:FindFirstChild(ROOT_PART_NAME) :: BasePart?
 		if not rootPart then return end

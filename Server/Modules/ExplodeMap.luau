@@ -7,7 +7,7 @@ const ServerScriptService = game:GetService("ServerScriptService")
 
 const RoundService = require(ServerScriptService.Server.Services.RoundService)
 
-const HasAliveHumanoid = require(ReplicatedStorage.Shared.Modules.Character.HasAliveHumanoid)
+const CharacterUtil = require(ReplicatedStorage.Shared.Modules.Character.CharacterUtil)
 const SoundUtil = require(ReplicatedStorage.Shared.Utils.SoundUtil)
 const TagEnums = require(ReplicatedStorage.Shared.Enums.TagEnums)
 
