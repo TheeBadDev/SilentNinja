@@ -1,8 +1,6 @@
 
 const Players = game:GetService("Players")
 const ReplicatedStorage = game:GetService("ReplicatedStorage")
-const StarterPlayer = game:GetService("StarterPlayer")
-
 
 
 const Maid = require(ReplicatedStorage.Shared.Libraries.Maid)
