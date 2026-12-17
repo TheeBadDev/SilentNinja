@@ -36,7 +36,7 @@ local function onTagAdded(character: Model)
 end
 
 
-Observers.observeTag(TagEnums.FROZEN_PLAYER, onTagAdded)
+Observers.observeTag(TagEnums.FROZEN_PLAYER, onTagAdded,{workspace})
 
 
 return {}

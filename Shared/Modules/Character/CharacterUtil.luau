@@ -1,13 +1,21 @@
-local function Character(instance: any?): Model?
-	if not instance then return end
-	if typeof(instance) ~= "Instance" then return end
-	if not instance.Parent then return end
+local function IsAlive(...: any?): ...Model? | boolean
+	const instances = { ... }
+	const results = {}
 
-	const humanoid = instance:FindFirstChildWhichIsA("Humanoid")
-	if not humanoid then return end
-	if humanoid.Health <= 0 then return end
+	for i, instance in instances do
+		results[i] = false
 
-	return instance
+		if typeof(instance) ~= "Instance" then continue end
+		if not instance.Parent then continue end
+
+		const humanoid = instance:FindFirstChildWhichIsA("Humanoid")
+		if not humanoid then continue end
+		if humanoid.Health <= 0 then continue end
+
+		results[i] = instance
+	end
+
+	return table.unpack(results, 1, select("#", ...))
 end
 
 local function Rootpart(character: any): BasePart
@@ -19,21 +27,21 @@ local function Humanoid(character: any): Humanoid
 end
 
 local function FindRootpart(character: any?): BasePart?
-	const validCharacter = Character(character)
+	const validCharacter = IsAlive(character)
 	if not validCharacter then return end
 
 	return Rootpart(validCharacter)
 end
 
 local function FindHumanoid(character: any?): Humanoid?
-	const validCharacter = Character(character)
+	const validCharacter = IsAlive(character)
 	if not validCharacter then return end
 
 	return Humanoid(validCharacter)
 end
 
 return {
-	Character = Character,
+	IsAlive = IsAlive,
 	Rootpart = Rootpart,
 	Humanoid = Humanoid,
 	FindRootpart = FindRootpart,

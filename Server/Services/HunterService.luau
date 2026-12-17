@@ -5,19 +5,26 @@ const CharacterUtil = require(ReplicatedStorage.Shared.Modules.Character.Charact
 
 
 const HunterEvents = ReplicatedStorage.Events.HunterEvents
+const RunnerEvents = game.ReplicatedStorage.Events.RunnerEvents
 
 
-local function OnTagEvent(player: Player, target: Model)
-    print(player,target)
-    if not CharacterUtil.Character(target) then return end
-
-    const character = CharacterUtil.Character(player.Character)
-    assert(character)
+local function OnTagEvent(player: Player, _target: Model)
+    const character, target = CharacterUtil.IsAlive(player.Character, _target) 
+    assert(character and target)
 
     target:AddTag(TagEnums.FROZEN_PLAYER)
 end
 
+local function OnUnfreezeEvent(player: Player, _target: Model)
+     const character, target = CharacterUtil.IsAlive(player.Character, _target) 
+    assert(character and target)
+
+    target:RemoveTag(TagEnums.FROZEN_PLAYER)
+end
+
 
 HunterEvents.Tag.OnServerEvent:Connect(OnTagEvent)
+RunnerEvents.Unfreeze.OnServerEvent:Connect(OnUnfreezeEvent)
+
 
 return {}

@@ -21,7 +21,7 @@ local function handleHitResult(result: Hitbox.Results)
 end
 
 FreezeAction.Pressed:Connect(function()
-    const character = CharacterUtil.Character(localPlayer.Character)
+    const character = CharacterUtil.IsAlive(localPlayer.Character)
     if not character then return end
 
     const hitResult = Hitbox.Create({
