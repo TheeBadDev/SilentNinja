@@ -1,7 +1,8 @@
 
 
 const HANDLE_NAME = 'Handle'
-const GRIP_OFFSET = CFrame.Angles(math.rad(-90), 0, 0)
+const GRIP_POSITION_OFFSET = Vector3.new(0, -1.2, 0)
+const GRIP_OFFSET = CFrame.new(GRIP_POSITION_OFFSET) * CFrame.Angles(math.rad(-90), 0, 0)
 
 
 return function(character: Model, model: Model)
