@@ -1,12 +1,13 @@
 
 
-const RIGHT_HAND_NAME = 'RightHand'
 const HANDLE_NAME = 'Handle'
 const GRIP_OFFSET = CFrame.Angles(math.rad(-90), 0, 0)
 
 
 return function(character: Model, model: Model)
-	const rightHand = character:FindFirstChild(RIGHT_HAND_NAME) :: BasePart
+	const humanoid = character:FindFirstChildOfClass('Humanoid')
+	const isR15 = humanoid and humanoid.RigType == Enum.HumanoidRigType.R15
+	const rightHand = character:FindFirstChild(isR15 and 'RightHand' or 'Right Arm') :: BasePart
 	const handle = model:FindFirstChild(HANDLE_NAME) :: BasePart
 	assert(rightHand and handle)
 

@@ -3,19 +3,19 @@ const ReplicatedStorage = game:GetService("ReplicatedStorage")
 const ServerScriptService = game:GetService("ServerScriptService")
 
 
-const Slapper = require(ServerScriptService.Server.Modules.Slapper)
+const TouchItem = require(ServerScriptService.Server.Modules.TouchItem)
 const TagEnums = require(ReplicatedStorage.Shared.Enums.TagEnums)
 const Observers = require(ReplicatedStorage.Shared.Libraries.Observers)
 
 
-const SLAPPER_NAME = "White"
+const TOUCH_ITEM_NAME = "White"
 
 
 local function OnHunterTagAdded(character: Model)
-    const slapper = Slapper.new(character,SLAPPER_NAME)
+    const touchItem = TouchItem.new(character,TOUCH_ITEM_NAME)
 
     return function()
-        slapper:Destroy()
+        touchItem:Destroy()
     end
 end
 

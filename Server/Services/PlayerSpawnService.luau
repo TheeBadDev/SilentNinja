@@ -9,6 +9,7 @@ const Observers = require(ReplicatedStorage.Shared.Libraries.Observers)
 
 
 Observers.observeCharacter(function(player: Player, character: Model)
+    task.wait(2)
     character:AddTag(TagEnums.HUNTER)
 end)
 
