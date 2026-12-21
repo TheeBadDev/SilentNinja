@@ -8,7 +8,7 @@ const TagEnums = require(ReplicatedStorage.Shared.Enums.TagEnums)
 const Observers = require(ReplicatedStorage.Shared.Libraries.Observers)
 
 
-const TOUCH_ITEM_NAME = "White"
+const TOUCH_ITEM_NAME = "FlatPointer"
 
 
 local function OnHunterTagAdded(character: Model)

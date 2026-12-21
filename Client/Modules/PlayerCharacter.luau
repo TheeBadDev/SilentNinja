@@ -26,6 +26,7 @@ local CharacterTable = {
 	Added: Signal.SignalType,
 	Died: Signal.SignalType,
 	Removing: Signal.SignalType,
+	OnAdded: (callback: (character: Model) -> ()) -> Signal.Connection,
 }
 
 local function characterAdded(character: Model)
@@ -34,6 +35,13 @@ local function characterAdded(character: Model)
 	CharacterTable.RootPart = character:WaitForChild('HumanoidRootPart',5)
 	CharacterTable.Head = character:WaitForChild('Head',5)
 	CharacterTable.Added:Fire(character)
+end
+
+function CharacterTable.OnAdded(callback: (character: Model) -> ())
+	if CharacterTable.Model then
+		task.spawn(callback, CharacterTable.Model)
+	end
+	return CharacterTable.Added:Connect(callback)
 end
 
 local function characterRemoving(character: Model)
