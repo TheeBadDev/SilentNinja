@@ -4,11 +4,12 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 
-const equipTouchItem = require(script.equipTouchItem)
 local _Maid = require(ReplicatedStorage.Shared.Libraries.Maid)
 
-
-const TouchItemFolder = ReplicatedStorage.Assets.Models.TouchItems
+const createItemHitbox = require(script.createItemHitbox)
+const createModelClone = require(script.createModelClone)
+const createTouchConnector = require(script.createTouchConnector)
+const equipTouchItem = require(script.equipTouchItem)
 
 
 local TouchItem = {}
@@ -32,11 +33,26 @@ function TouchItem.new(character: Model, TouchItemName: string): Interface
 end
 
 
-function TouchItem.Execute(self: Interface, character: Model, TouchItemName: string)
-    const model = TouchItemFolder:FindFirstChild(TouchItemName)
-    assert(model,`{TouchItemName} not found in {TouchItemFolder} Folder`)
+function TouchItem.Execute(self: Interface, character: Model, touchItemName: string)
+    const model = self:_createTouchItem(character, touchItemName)
+    const hitbox = createItemHitbox(model)
 
+    self.Maid['TouchConnection'] = createTouchConnector(hitbox,function(...)
+        self:TouchedCharacter(...)
+    end)
+end
+
+function TouchItem.TouchedCharacter(self: Interface, target: Model)
+    print(target,`touched`)
+end
+
+function TouchItem._createTouchItem(self: Interface, character: Model, touchItemName: string): Model
+    const model = createModelClone(touchItemName)
     equipTouchItem(character,model)
+    
+    self.Maid['Model'] = model
+
+    return model
 end
 
 
