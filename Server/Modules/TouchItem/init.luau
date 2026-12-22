@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 
+const TagEnums = require(ReplicatedStorage.Shared.Enums.TagEnums)
 local _Maid = require(ReplicatedStorage.Shared.Libraries.Maid)
 
 const createItemHitbox = require(script.createItemHitbox)
@@ -43,7 +44,7 @@ function TouchItem.Execute(self: Interface, character: Model, touchItemName: str
 end
 
 function TouchItem.TouchedCharacter(self: Interface, target: Model)
-    print(target,`touched`)
+    target:AddTag(TagEnums.FROZEN_PLAYER)
 end
 
 function TouchItem._createTouchItem(self: Interface, character: Model, touchItemName: string): Model
