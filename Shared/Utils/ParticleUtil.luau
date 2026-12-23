@@ -1,4 +1,8 @@
 local Debris = game:GetService("Debris")
+local RunService = game:GetService("RunService")
+
+-- Server clones must replicate to clients before Emit, or nothing shows
+local EMIT_DELAY = if RunService:IsServer() then 0.2 else 0
 
 local ParticleUtil = {}
 
@@ -69,13 +73,19 @@ end
 
 -- Emit particles from all particle emitters within a model or part
 function ParticleUtil.EmitAllParticles(modelOrPart: Model | BasePart)
-	for _, descendant in ipairs(modelOrPart:GetDescendants()) do
+	local emitters = {}
+
+	for _, descendant in modelOrPart:GetDescendants() do
 		if descendant:IsA("ParticleEmitter") then
-			local emitCount = descendant:GetAttribute("EmitCount") or 10  -- Default to 10 if attribute not found
 			descendant:Clear()
-			task.wait()
-			descendant:Emit(emitCount)
+			table.insert(emitters, descendant)
 		end
+	end
+
+	task.wait(EMIT_DELAY)
+
+	for _, emitter in emitters do
+		emitter:Emit(emitter:GetAttribute("EmitCount") or 10)
 	end
 end
 

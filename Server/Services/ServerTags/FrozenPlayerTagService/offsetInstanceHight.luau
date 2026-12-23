@@ -1,5 +1,5 @@
 
-const OFFSET = Vector3.new(0, 2, 0)
+const OFFSET = Vector3.new(0, 6, 0)
 
 local function offsetModelPosition(model: Model)
 	local pivot = model:GetPivot()

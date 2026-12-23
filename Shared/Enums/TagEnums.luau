@@ -6,4 +6,5 @@ return {
 
 	FROZEN_PLAYER = 'Frozen-Player', 
     HUNTER = "Hunter",
+    ICE_BLOCK = "Ice-Block",
 }
